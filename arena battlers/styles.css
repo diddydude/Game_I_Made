@@ -1,0 +1,678 @@
+:root {
+  color-scheme: dark;
+  --bg: #101413;
+  --panel: rgba(22, 26, 28, 0.88);
+  --panel-solid: #1c2326;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f1e7;
+  --muted: #b9c4b9;
+  --sand: #d2a982;
+  --gold: #f0cb63;
+  --lime: #b8ff4f;
+  --sky: #79c6db;
+  --red: #f06961;
+  --green: #73d17a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: block;
+  padding: 18px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(184, 255, 79, 0.08), transparent 28%),
+    radial-gradient(circle at 82% 10%, rgba(121, 198, 219, 0.1), transparent 24%),
+    linear-gradient(160deg, #0c100f, #171e20 50%, #101513);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100%, 1140px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  letter-spacing: 0.02em;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+  max-width: 720px;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#modeBadge,
+#mapBadge,
+#roundBadge,
+#timeBadge,
+.coin-badge {
+  display: inline-grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#modeBadge {
+  color: #f6df8b;
+}
+
+#mapBadge {
+  color: #9ee7ff;
+}
+
+#roundBadge {
+  color: #ffd6a5;
+}
+
+#timeBadge,
+.coin-badge {
+  color: #d8f5a0;
+}
+
+#restartButton,
+#playAgainButton {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+#restartButton {
+  background: var(--gold);
+  color: #211909;
+}
+
+#playAgainButton {
+  background: var(--green);
+  color: #08150d;
+}
+
+#restartButton:hover,
+#restartButton:focus-visible,
+#playAgainButton:hover,
+#playAgainButton:focus-visible {
+  filter: brightness(1.08);
+}
+
+.game-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #111714;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  cursor: crosshair;
+}
+
+.brawler-count,
+.player-panel,
+.ability-dock,
+.score-ribbon {
+  position: absolute;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.brawler-count {
+  top: 14px;
+  left: 14px;
+  display: grid;
+  min-width: 148px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.brawler-count span,
+.meter-label span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.brawler-count strong {
+  color: var(--gold);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.score-ribbon {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-align: center;
+  color: #fff9dd;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.player-panel {
+  left: 14px;
+  bottom: 14px;
+  width: min(300px, calc(100% - 28px));
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.meter {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0d1015;
+}
+
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  transition: width 140ms ease-out;
+}
+
+.meter-fill.health {
+  background: linear-gradient(90deg, #70d162, #d8f47b);
+}
+
+.ammo-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 3px;
+}
+
+.ammo-cell {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0d1015;
+}
+
+.ammo-cell span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6faeea, #bcf0ff);
+}
+
+.brawler-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.brawler-line strong {
+  color: var(--gold);
+}
+
+.brawler-line.trophies strong {
+  color: #d8f5a0;
+}
+
+.ability-dock {
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+}
+
+.ability {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 100px;
+  min-height: 82px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: var(--panel-solid);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.ability:hover,
+.ability:focus-visible {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ability[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ability-key {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #ff9c5c;
+  color: #1f1208;
+  font-size: 0.82rem;
+}
+
+.ability.super .ability-key {
+  background: var(--gold);
+  color: #211909;
+}
+
+.ability small {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.instructions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 750;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  margin-right: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom-color: rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+  background: var(--panel-solid);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.progress-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(7, 9, 13, 0.78);
+}
+
+.progress-screen.hidden {
+  display: none;
+}
+
+.progress-card {
+  width: min(100%, 980px);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #19201d;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55);
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.progress-head h2,
+.progress-card h3 {
+  margin: 0;
+}
+
+.progress-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.progress-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-grid {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+}
+
+.mode-grid,
+.choice-grid,
+.power-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mode-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.choice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.power-grid {
+  grid-template-columns: minmax(0, 240px) 1fr;
+  align-items: start;
+}
+
+.mode-choice,
+.brawler-choice,
+.upgrade-button {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel-solid);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.mode-choice,
+.brawler-choice {
+  padding: 14px;
+}
+
+.brawler-choice {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-content: start;
+  gap: 4px 12px;
+  min-height: 212px;
+}
+
+.mode-choice.selected,
+.brawler-choice.selected {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.brawler-choice.locked {
+  background: #141b18;
+}
+
+.mode-choice:hover,
+.mode-choice:focus-visible,
+.brawler-choice:hover,
+.brawler-choice:focus-visible,
+.upgrade-button:hover,
+.upgrade-button:focus-visible {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.brawler-choice:disabled,
+.upgrade-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mode-choice strong,
+.brawler-choice strong,
+.upgrade-button strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+}
+
+.mode-choice span,
+.mode-choice small,
+.brawler-choice span,
+.upgrade-button span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.mode-choice small {
+  margin-top: 10px;
+}
+
+.brawler-choice strong,
+.brawler-choice span:not(.mini-brawler),
+.brawler-choice em {
+  grid-column: 2;
+}
+
+.brawler-choice em {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-height: 26px;
+  margin-top: 5px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(240, 201, 79, 0.14);
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.mini-brawler {
+  --brawler: #6faeea;
+  --accent: #f0cb63;
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  display: block;
+  width: 56px;
+  height: 74px;
+  margin-top: 2px;
+}
+
+.mini-brawler .body,
+.mini-brawler .face,
+.mini-brawler .weapon {
+  position: absolute;
+  display: block;
+}
+
+.mini-brawler .body {
+  left: 11px;
+  top: 15px;
+  width: 34px;
+  height: 42px;
+  border: 3px solid #101413;
+  border-radius: 15px;
+  background: var(--brawler);
+}
+
+.mini-brawler .body.plant {
+  border-radius: 50% 50% 18px 18px;
+}
+
+.mini-brawler .body.robot {
+  clip-path: polygon(18% 0, 82% 0, 100% 24%, 94% 100%, 6% 100%, 0 24%);
+}
+
+.mini-brawler .body.human::after,
+.mini-brawler .body.plant::after {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: "";
+}
+
+.mini-brawler .face {
+  left: 20px;
+  top: 27px;
+  width: 16px;
+  height: 8px;
+  border-radius: 999px;
+  background: #101413;
+}
+
+.mini-brawler .face.glow,
+.mini-brawler .face.mask {
+  background: var(--accent);
+}
+
+.mini-brawler .face.visor {
+  width: 18px;
+  height: 9px;
+}
+
+.mini-brawler .weapon {
+  left: 34px;
+  top: 34px;
+  width: 28px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.mini-brawler .weapon.staff {
+  width: 6px;
+  height: 32px;
+  left: 40px;
+  top: 24px;
+  border-radius: 6px;
+}
+
+.upgrade-button {
+  min-height: 92px;
+  padding: 14px;
+}
+
+.power-description {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .topbar,
+  .progress-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .top-actions,
+  .progress-actions {
+    justify-content: space-between;
+  }
+
+  .mode-grid,
+  .choice-grid,
+  .power-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 740px) {
+  body {
+    padding: 10px 10px 18px;
+  }
+
+  .player-panel,
+  .brawler-count {
+    left: 8px;
+  }
+
+  .player-panel {
+    bottom: 8px;
+    width: 220px;
+  }
+
+  .ability-dock {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .ability {
+    min-width: 78px;
+    min-height: 68px;
+    font-size: 0.85rem;
+  }
+
+  .score-ribbon {
+    top: 10px;
+    min-width: 170px;
+    font-size: 1rem;
+  }
+}

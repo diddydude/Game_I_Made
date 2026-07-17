@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Brawlers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <h1>Arena Brawlers</h1>
+        <p id="statusText">Choose a mode, then fight through rotating arenas filled with smoke, water, and jump pads.</p>
+      </div>
+      <div class="top-actions">
+        <span id="modeBadge">Showdown</span>
+        <span id="mapBadge">Dust Bowl</span>
+        <span id="roundBadge">Round 1</span>
+        <span id="timeBadge">Time 0:00</span>
+        <button id="restartButton" type="button">Restart Run</button>
+      </div>
+    </header>
+
+    <section class="game-stage" aria-label="Arena Brawlers game">
+      <canvas id="game" width="1024" height="640"></canvas>
+
+      <div class="brawler-count">
+        <span>Alive</span>
+        <strong id="brawlersLeft">9</strong>
+      </div>
+
+      <div id="scoreRibbon" class="score-ribbon">SHOWDOWN</div>
+
+      <div class="player-panel">
+        <div class="meter-label">
+          <span>Health</span>
+          <strong id="healthText">100</strong>
+        </div>
+        <div class="meter"><div id="healthFill" class="meter-fill health"></div></div>
+
+        <div class="meter-label">
+          <span>Ammo</span>
+          <strong id="ammoText">3 / 3</strong>
+        </div>
+        <div class="ammo-row" id="ammoRow" aria-label="Ammo"></div>
+
+        <div class="brawler-line">
+          <span id="currentBrawlerName">Bolt</span>
+          <strong id="powerText">Power 1</strong>
+        </div>
+        <div class="brawler-line trophies">
+          <span id="terrainText">Grounded</span>
+          <strong id="trophyText">0 trophies</strong>
+        </div>
+      </div>
+
+      <div class="ability-dock" aria-label="Abilities">
+        <button id="gadgetButton" class="ability" type="button">
+          <span class="ability-key">G</span>
+          <span>Gadget</span>
+          <small id="gadgetCooldown">Ready</small>
+        </button>
+        <button id="superButton" class="ability super" type="button">
+          <span class="ability-key">Space</span>
+          <span>Super</span>
+          <small id="superCooldown">0%</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="instructions" aria-label="Instructions">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+      <div>Hold mouse to aim, release to shoot</div>
+      <div><kbd>G</kbd> Gadget ability</div>
+      <div><kbd>Space</kbd> Super ability</div>
+      <div>Bushes hide brawlers, smoke closes in, and bouncers launch anyone who camps on them</div>
+    </section>
+
+    <section id="progressScreen" class="progress-screen hidden" aria-label="Round results and setup">
+      <div class="progress-card">
+        <div class="progress-head">
+          <div>
+            <h2 id="resultTitle">Round Complete</h2>
+            <p id="resultSummary">Choose a mode, a brawler, and power up before the next match.</p>
+          </div>
+          <div class="progress-actions">
+            <span id="progressCoins" class="coin-badge">Coins: 0</span>
+            <button id="playAgainButton" type="button">Play Again</button>
+          </div>
+        </div>
+
+        <div class="progress-grid">
+          <section>
+            <h3>Game Modes</h3>
+            <div id="modeChoices" class="mode-grid"></div>
+          </section>
+
+          <section>
+            <h3>Brawlers</h3>
+            <div id="brawlerChoices" class="choice-grid"></div>
+          </section>
+
+          <section>
+            <h3>Power Level</h3>
+            <div class="power-grid">
+              <button id="powerButton" class="upgrade-button" type="button">
+                <strong>Raise Power</strong>
+                <span id="powerLevelText">Power 1</span>
+              </button>
+              <p id="powerDescription" class="power-description">Each power level slightly boosts damage. Every brawler can reach Power 11.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
